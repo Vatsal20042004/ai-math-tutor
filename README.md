@@ -2,19 +2,44 @@
 
 Built for the Seekho Class 10 maths-tutor brief. A student uploads a photo of a question and their handwritten attempt. The tutor reads the attempt, finds **the first line where the thinking broke**, circles it on the student's own photo, and guides them to fix it themselves. It never prints the corrected line or the final answer.
 
-> **See it working:** the [Screenshots](#screenshots) below walk through both demo students. To watch it live, run the app and press **▶ Student A** / **▶ Student B** on the home page — no API key needed.
+## Walkthrough
 
-## Screenshots
+Every screen below is the real app running offline (no API key). Run it yourself in two minutes: see [Run it](#run-it-no-api-key-needed).
 
-| Home | Pointer on the broken line | Learner adapts |
-|---|---|---|
-| ![home](docs/screenshots/01-home.png) | ![pointer](docs/screenshots/02-pointer-on-broken-line.png) | ![adapts](docs/screenshots/03-confused-learner-adapts.png) |
+### 1. Start from a photo, a sample, or typed steps
+The home page explains the idea in three steps and offers sample notebooks, photo upload, typing, and two one-click demo students.
 
-| Hindi | Session report | Mistake journal | Mobile |
-|---|---|---|---|
-| ![hi](docs/screenshots/04-hindi.png) | ![report](docs/screenshots/05-solved-session-report.png) | ![journal](docs/screenshots/06-home-with-mistake-journal.png) | ![mobile](docs/screenshots/07-mobile.png) |
+![Home page](docs/screenshots/01-home.png)
 
-**Also included:** a session report after each solve (hints used, wrong tries, which misconception), and a private on-device *mistake journal* (localStorage only, see `lib/journal.ts`) that shows the slips a learner keeps repeating.
+### 2. The tutor points at the exact line, and nothing more
+The student's own notebook is overlaid: green ticks for lines that hold, a red circle on the first line that doesn't. A deterministic maths engine decides this, not the language model, so it cannot invent an error. The first hint is only a pointer ("look at line 2"), never the corrected line.
+
+![Pointer on the broken line](docs/screenshots/02-pointer-on-broken-line.png)
+
+### 3. A confused student gets a different approach, not the same hint again
+**Student B (Meera)** gets it wrong twice and taps "I'm stuck". The tutor switches to *Needs support* mode, skips the abstract hints, and gives a much smaller warm-up problem, then a worked example with different numbers. A quick student (**Student A, Aarav**) fixes the line after a single nudge and is done.
+
+![Confused learner adapts](docs/screenshots/03-confused-learner-adapts.png)
+
+### 4. Switch language mid-session
+Hints exist in English, Hindi and Kannada. A struggling learner is nudged to try their mother tongue, and the same hint is re-shown in the new language. (Hindi/Kannada copy still needs native-speaker review.)
+
+![Hindi hints](docs/screenshots/04-hindi.png)
+
+### 5. A session report after every solve
+Hints used, wrong tries, "I'm stuck" taps, and which misconception it was. Solved sessions offer a twin problem with different numbers.
+
+![Session report](docs/screenshots/05-solved-session-report.png)
+
+### 6. A private mistake journal
+The slips a learner keeps repeating are tallied on their own device (localStorage only, see `lib/journal.ts`; Seekho can swap in a backend).
+
+![Mistake journal](docs/screenshots/06-home-with-mistake-journal.png)
+
+### 7. Works on a phone
+Layout, voice input and read-aloud all work at 390px wide.
+
+<img src="docs/screenshots/07-mobile.png" alt="Mobile layout" width="300">
 
 ## Run it (no API key needed)
 
