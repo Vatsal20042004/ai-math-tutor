@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbf7ee;
+  --ink: #1d2433;
+  --accent: #e8590c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+html { background: var(--paper); color: var(--ink); scroll-padding-top: 1rem; }
+body { font-family: ui-sans-serif, system-ui, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+button, a, input, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), opacity 160ms var(--ease-out); }
+button:disabled { cursor: not-allowed; }
+button:not(:disabled):active { transform: scale(0.97); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+input:focus-visible, textarea:focus-visible { outline-offset: 0; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: #1d2433; color: #fff; padding: .5rem 1rem; border-radius: .5rem; z-index: 50; }
+.skip:focus { top: 1rem; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.pulse-ring { animation: ring 1.8s var(--ease-out) infinite; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.5); } 100% { box-shadow: 0 0 0 14px rgba(220,38,38,0); } }
+.pop { animation: pop 220ms var(--ease-out) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.card { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(29,36,51,.28); } }
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .pop { animation: none; }
+  button, .card { transition: none; }
+  button:not(:disabled):active { transform: none; }
+}
